@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Folhas para Impressão</title>
+    <style>
+        body { display: flex; height: 100vh; margin: 0; font-family: sans-serif; background: #f9f9f9; }
+        #painel-codigo { width: 35%; padding: 20px; background: #fff; border-right: 1px solid #ddd; display: flex; flex-direction: column; }
+        #painel-visualizacao { width: 65%; padding: 20px; display: flex; flex-direction: column; }
+        textarea { flex-grow: 1; width: 100%; resize: none; margin: 15px 0; font-family: monospace; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        iframe { flex-grow: 1; width: 100%; border: 1px solid #ccc; background: #fff; border-radius: 5px; }
+        .botoes { display: flex; gap: 10px; }
+        button { padding: 10px 15px; cursor: pointer; border: none; border-radius: 5px; background: #007BFF; color: white; font-weight: bold; }
+        button.imprimir { background: #28a745; }
+        
+        /* Oculta o painel de código na hora de imprimir, caso imprima direto da página */
+        @media print {
+            #painel-codigo { display: none; }
+            #painel-visualizacao { width: 100%; padding: 0; }
+            iframe { border: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="painel-codigo">
+        <h3>Cole o HTML gerado pela IA:</h3>
+        <textarea id="codigo-html" placeholder="Cole o código da tabela aqui..."></textarea>
+        <div class="botoes">
+            <button onclick="renderizar()">Atualizar Visualização</button>
+            <button class="imprimir" onclick="imprimirIframe()">🖨️ Imprimir</button>
+        </div>
+    </div>
+
+    <div id="painel-visualizacao">
+        <iframe id="resultado"></iframe>
+    </div>
+
+    <script>
+        function renderizar() {
+            const codigo = document.getElementById('codigo-html').value;
+            const iframe = document.getElementById('resultado');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            doc.open();
+            doc.write(codigo);
+            doc.close();
+        }
+
+        function imprimirIframe() {
+            const iframe = document.getElementById('resultado');
+            iframe.contentWindow.focus();
+            iframe.contentWindow.print();
+        }
+    </script>
+
+</body>
+</html>
